@@ -1,0 +1,185 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  passwordHash  String    @map("password_hash")
+  displayName   String?   @map("display_name")
+  locale        String    @default("en")
+  currencyCode  String    @default("USD") @map("currency_code")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  deletedAt     DateTime? @map("deleted_at")
+
+  people        Person[]
+  debts         Debt[]
+  payments      Payment[]
+  activities    Activity[]
+  resetTokens   PasswordResetToken[]
+  deviceTokens  DeviceToken[]
+
+  @@map("users")
+}
+
+model PasswordResetToken {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  token     String   @unique
+  expiresAt DateTime @map("expires_at")
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("password_reset_tokens")
+}
+
+model Person {
+  id              String    @id @default(uuid())
+  userId          String    @map("user_id")
+  name            String
+  phone           String?
+  normalizedName  String?   @map("normalized_name")
+  debtScore       Int       @default(50) @map("debt_score")
+  scoreTier       String?   @map("score_tier")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  deviceId        String?   @map("device_id")
+  version         Int       @default(1)
+  deletedAt       DateTime? @map("deleted_at")
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  debts Debt[]
+
+  @@index([userId])
+  @@index([normalizedName])
+  @@map("people")
+}
+
+model Debt {
+  id                 String    @id @default(uuid())
+  userId             String    @map("user_id")
+  personId           String    @map("person_id")
+  direction          String
+  debtType           String    @map("debt_type")
+  category           String    @default("personal")
+  amount             Decimal?  @db.Decimal(15, 2)
+  currencyCode       String    @default("USD") @map("currency_code")
+  quantity           Decimal?  @db.Decimal(10, 2)
+  unitPrice          Decimal?  @map("unit_price") @db.Decimal(15, 2)
+  productName        String?   @map("product_name")
+  serviceDescription String?   @map("service_description")
+  outstandingAmount  Decimal   @map("outstanding_amount") @db.Decimal(15, 2)
+  status             String    @default("open")
+  dueDate            DateTime  @map("due_date") @db.Date
+  notes              String?
+  location           Json?
+  tags               Json      @default("[]")
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+  deviceId           String?   @map("device_id")
+  version            Int       @default(1)
+  deletedAt          DateTime? @map("deleted_at")
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  person      Person       @relation(fields: [personId], references: [id], onDelete: Cascade)
+  payments    Payment[]
+  attachments Attachment[]
+  reminders   Reminder[]
+
+  @@index([userId])
+  @@index([personId])
+  @@index([dueDate])
+  @@index([status])
+  @@map("debts")
+}
+
+model Payment {
+  id           String    @id @default(uuid())
+  debtId       String    @map("debt_id")
+  userId       String    @map("user_id")
+  amount       Decimal   @db.Decimal(15, 2)
+  currencyCode String    @default("USD") @map("currency_code")
+  paymentDate  DateTime  @default(now()) @map("payment_date")
+  note         String?
+  createdAt    DateTime  @default(now()) @map("created_at")
+  deviceId     String?   @map("device_id")
+  deletedAt    DateTime? @map("deleted_at")
+
+  debt Debt @relation(fields: [debtId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([debtId])
+  @@map("payments")
+}
+
+model Activity {
+  id           String   @id @default(uuid())
+  userId       String   @map("user_id")
+  entityType   String   @map("entity_type")
+  entityId     String   @map("entity_id")
+  activityType String   @map("activity_type")
+  payload      Json?
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, entityType, entityId])
+  @@map("activities")
+}
+
+model Attachment {
+  id          String   @id @default(uuid())
+  debtId      String   @map("debt_id")
+  fileType    String   @map("file_type")
+  storagePath String?  @map("storage_path")
+  localUri    String?  @map("local_uri")
+  fileSize    Int?     @map("file_size")
+  syncStatus  String   @default("pending") @map("sync_status")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  debt Debt @relation(fields: [debtId], references: [id], onDelete: Cascade)
+
+  @@map("attachments")
+}
+
+model Reminder {
+  id        String   @id @default(uuid())
+  debtId    String   @map("debt_id")
+  remindAt  DateTime @map("remind_at")
+  type      String
+  fired     Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  debt Debt @relation(fields: [debtId], references: [id], onDelete: Cascade)
+
+  @@map("reminders")
+}
+
+model SyncCursor {
+  userId       String    @id @map("user_id")
+  lastPulledAt DateTime? @map("last_pulled_at")
+  lastPushedAt DateTime? @map("last_pushed_at")
+
+  @@map("sync_cursors")
+}
+
+model DeviceToken {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  token     String
+  platform  String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, token])
+  @@map("device_tokens")
+}

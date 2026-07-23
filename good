@@ -1,0 +1,269 @@
+Act as an elite sinior developer,mobile developer 
+software developer
+
+Generate a complete production-ready Smart Remind application.
+
+
+ABSOLUTE RULES:
+
+* Do NOT generate documentation.
+* Do NOT describe features.
+* Do NOT stop until the full application is completed.
+* Do NOT ask me follow-up questions.
+* When information is missing, make the most professional industry-standard decision and clearly document your assumption.
+* Continue automatically until every requested deliverable is completed.
+* Produce complete outputs, not partial outputs.
+* Think like a senior team designing a startup-ready product intended for global scale.
+* Optimize for usability, scalability, maintainability, security, performance, and business value.
+* Treat all requirements below as finalized.
+- No chat messages.
+- No questions.
+- No stopping until full project is completed
+
+PROJECT OVERVIEW
+
+Smart Remind is an AI-powered debt management mobile application that helps users:
+
+* Track people who owe them money.
+* Track people they owe money to.
+* Manage personal debts.
+* Manage family debts.
+* Manage business debts.
+* Receive reminders.
+* Analyze repayment behavior.
+* Generate financial insights.
+
+TARGET USERS
+
+* Individuals
+* Students
+* Freelancers
+* Small business owners
+* Shop owners
+* Families
+
+CORE PRODUCT VISION
+
+Create a premium international-standard mobile experience that combines:
+
+* Debt Tracking
+* AI Assistance
+* Financial Insights
+* Debt Scoring
+* Smart Reminders
+* Offline Functionality
+* Analytics
+* Modern Fintech User Experience
+
+TECHNICAL STACK
+
+Frontend:
+
+* React Native
+* Expo
+* TypeScript
+
+Backend:
+
+* Node.js
+* Express.js
+
+Databases:
+
+* SQLite (offline local database)
+* PostgreSQL via Supabase (cloud sync)
+
+Authentication:
+
+* Email & Password
+* Password Reset
+* JWT Authentication
+
+Supported Languages:
+
+* English
+* Kinyarwanda
+* French
+
+BUSINESS RULES
+
+Users can create:
+
+1. Cash Debts
+2. Product Debts
+3. Service Debts
+
+Each person may have multiple debts.
+
+Example:
+
+John
+
+* Debt A
+* Debt B
+* Debt C
+
+Support:
+
+* Partial payments
+* Full payments
+* Payment history
+* Activity history
+* Debt timelines
+
+Debt records may include:
+
+Required:
+
+* Person Name
+* Debt Type
+* Amount or Quantity
+* Due Date
+
+Optional:
+
+* Phone Number
+* Notes
+* Attachments
+* Tags
+* Reminder Dates
+* Location
+
+SEARCH REQUIREMENTS
+
+Implement powerful search functionality.
+
+Search by:
+
+* Name
+* Phone Number
+* Debt Type
+* Notes
+* Tags
+* Categories
+
+Include advanced filters.
+
+AI REQUIREMENTS
+
+AI should:
+
+* Identify risky debtors.
+* Predict repayment probability.
+* Suggest reminder timing.
+* Analyze debt patterns.
+* Generate financial reports.
+* Detect chronic late payers.
+* Provide debt management recommendations.
+* Explain trends using simple language.
+
+DEBT SCORING
+
+Generate a score between 0 and 100.
+
+Use:
+
+* Repayment consistency
+* Late payments
+* Outstanding balances
+* Debt age
+* Payment history
+
+Score Categories:
+
+* Excellent
+* Good
+* Average
+* Risky
+
+NOTIFICATIONS
+
+Support:
+
+* Local Notifications
+* Push Notifications
+
+Reminder Types:
+
+* Due Today
+* Upcoming Due Dates
+* Overdue Alerts
+* Weekly Summaries
+
+COMMUNICATION FEATURES
+
+Provide:
+
+* Call Person
+* SMS
+* Email
+* WhatsApp Reminder Launch
+
+Do not depend on paid WhatsApp APIs.
+
+ATTACHMENTS
+
+Support optional:
+
+* Images
+* Receipts
+* Screenshots
+* Voice Notes
+* PDF Files
+
+CALENDAR SYSTEM
+
+Display:
+
+* Due Dates
+* Overdue Debts
+* Reminder Dates
+* Payment Events
+
+REPORTING SYSTEM
+
+Generate:
+
+* Daily Reports
+* Weekly Reports
+* Monthly Reports
+* Yearly Reports
+
+Analytics:
+
+* Total Collected
+* Total Borrowed
+* Net Position
+* Best Payer
+* Worst Payer
+* Top Debtors
+* Average Repayment Time
+* Financial Trends
+
+SECURITY
+
+Implement:
+
+* Pattern Lock
+* PIN Lock
+* Optional Biometrics
+* Encryption
+* Secure Storage
+
+OFFLINE-FIRST REQUIREMENTS
+
+Offline:
+
+* Create Debts
+* Edit Debts
+* Delete Debts
+* Search
+* Reports
+* Notifications
+
+Online:
+
+* Account Creation
+* Password Reset
+* Cloud Sync
+* Backup & Restore
